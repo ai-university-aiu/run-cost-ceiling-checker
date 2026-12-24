@@ -1,0 +1,7 @@
+{
+  "limits": "growth.json",
+  "ceiling_dollars": "0.101249999999",
+  "expected_exit_code": 1,
+  "expected_bound_dollars": "0.10125",
+  "expected_flat_bound_dollars": "0.195"
+}

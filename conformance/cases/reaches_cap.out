@@ -1,0 +1,35 @@
+{
+  "assumptions": [
+    "The agent really enforces every declared limit.",
+    "Every price is the highest that can apply, including any long context price.",
+    "Only input and output tokens are charged; tool, storage and other fees are not included.",
+    "Output tokens include any hidden reasoning tokens that are billed."
+  ],
+  "bound_dollars": "0.017",
+  "ceiling_dollars": "1.00",
+  "command": "bound",
+  "currency": "USD",
+  "flat_bound_dollars": "0.021",
+  "over_ceiling": false,
+  "price_source_note": "Made-up prices for tests only",
+  "price_table_date": "2026-12-01",
+  "run_name": "reaches_cap",
+  "stages": [
+    {
+      "attempts": 1,
+      "bound_dollars": "0.017",
+      "formula": "1 instances x 1 attempts x (16000 input tokens x $1.00 per million + 500 output tokens x $2.00 per million) = $0.017",
+      "input_dollars": "0.016",
+      "input_tokens_per_instance": "16000",
+      "instances": 1,
+      "model": "example_small",
+      "output_dollars": "0.001",
+      "output_tokens_per_instance": "500",
+      "stage_name": "worker",
+      "steps": 5,
+      "steps_at_context_cap": 3
+    }
+  ],
+  "tool": "run_cost_ceiling_checker",
+  "version": "0.1.0"
+}

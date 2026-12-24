@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bound report",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tool": {
+      "const": "run_cost_ceiling_checker"
+    },
+    "version": {
+      "type": "string"
+    },
+    "command": {
+      "const": "bound"
+    },
+    "run_name": {
+      "type": "string"
+    },
+    "price_table_date": {
+      "type": "string"
+    },
+    "price_source_note": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "ceiling_dollars": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]{2,12}$"
+    },
+    "bound_dollars": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]{2,12}$"
+    },
+    "flat_bound_dollars": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]{2,12}$"
+    },
+    "over_ceiling": {
+      "type": "boolean"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stage_name": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "instances": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "steps_at_context_cap": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "input_tokens_per_instance": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "output_tokens_per_instance": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "input_dollars": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]{2,12}$"
+          },
+          "output_dollars": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]{2,12}$"
+          },
+          "bound_dollars": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]{2,12}$"
+          },
+          "formula": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage_name",
+          "model",
+          "instances",
+          "attempts",
+          "steps",
+          "steps_at_context_cap",
+          "input_tokens_per_instance",
+          "output_tokens_per_instance",
+          "input_dollars",
+          "output_dollars",
+          "bound_dollars",
+          "formula"
+        ]
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "tool",
+    "version",
+    "command",
+    "run_name",
+    "price_table_date",
+    "price_source_note",
+    "currency",
+    "ceiling_dollars",
+    "bound_dollars",
+    "flat_bound_dollars",
+    "over_ceiling",
+    "stages",
+    "assumptions"
+  ]
+}

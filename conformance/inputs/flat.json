@@ -1,0 +1,12 @@
+{
+  "run_name": "flat",
+  "stages": [
+    {
+      "stage_name": "worker",
+      "model": "example_small",
+      "max_steps": 3,
+      "max_context_tokens": 1000,
+      "max_output_tokens": 100
+    }
+  ]
+}
