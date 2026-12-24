@@ -1,0 +1,23 @@
+Repository: run-cost-ceiling-checker - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+The prices and model names here are made up and are not any provider's prices.
+
+All commands are run in the folder conformance/inputs.
+
+THE STEPS
+
+• An agent is allowed 50 steps, starts with 2000 input tokens and grows by 2000 tokens a step, with up to 1000 output tokens a step.
+
+• run_cost_ceiling_checker bound --limits fifty_steps.json --prices prices.json --ceiling_dollars 2 --output_format text
+
+• The bound is 2.65 dollars, the flat bound is 10.10 dollars, and the exit code is 1.
+
+• With max_steps lowered to 40 the bound is 1.72 dollars and the verdict is within ceiling.
+
+• run_cost_ceiling_checker validate --prices prices.json --limits unknown_model.json ends with exit code 2 and names the model with no price.
+
+WHAT THE DEMONSTRATION DOES NOT SHOW
+
+It does not show that an agent obeys its limits, so the bound holds only if it does.

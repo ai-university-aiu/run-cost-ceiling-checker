@@ -1,0 +1,53 @@
+Repository: run-cost-ceiling-checker - Version 1 - 2026-12-24
+
+PSEUDOCODE
+
+This document is written in English Readable Code (ERC), where each line says what to do and then why.
+
+FUNCTION run_cost_bound_compute OF limits AND price_table - Purpose: Find the largest cost one run can have
+
+  SET total TO zero AND SET flat_total TO zero - Purpose: Collect both numbers
+
+  FOR EACH stage IN the stages OF limits - Purpose: A run may hold several agents
+
+    SET price TO the price OF the stage model IN price_table, OR FAIL with a configuration error - Purpose: A price is never guessed
+
+    SET input_price TO the larger OF the input price AND the cache write price - Purpose: A worst case takes the dearer rate
+
+    SET input_tokens TO run_cost_bound_input_tokens OF stage - Purpose: Count input over all steps
+
+    SET output_tokens TO max_steps TIMES max_output_tokens - Purpose: Every step may answer in full
+
+    SET repeats TO max_instances TIMES max_attempts_per_step - Purpose: Copies and retries are billed
+
+    ADD repeats TIMES (input_tokens TIMES input_price PLUS output_tokens TIMES output_price) TO total, OR FAIL on overflow - Purpose: Exact money
+
+    ADD the same cost with max_steps TIMES max_context_tokens as input TO flat_total - Purpose: Show the bound without growth
+
+  RETURN total AND flat_total - Purpose: The report shows both
+
+FUNCTION run_cost_bound_input_tokens OF stage - Purpose: Sum the input of all steps without looping
+
+  IF no growth fields are declared - Purpose: Assume the worst
+
+    RETURN max_steps TIMES max_context_tokens - Purpose: Every step is full
+
+  SET first TO first_step_input_tokens, growth TO max_growth_tokens_per_step, cap TO max_context_tokens - Purpose: Short names for the formula
+
+  IF first is at least cap - Purpose: The first step is already full
+
+    RETURN max_steps TIMES cap - Purpose: Nothing can grow
+
+  SET below TO max_steps IF growth is zero, ELSE the smaller OF max_steps AND (cap MINUS first) DIVIDED BY growth rounded up - Purpose: Count steps under the cap
+
+  RETURN below TIMES first PLUS growth TIMES below TIMES (below MINUS 1) DIVIDED BY 2 PLUS (max_steps MINUS below) TIMES cap - Purpose: Arithmetic series plus full steps
+
+FUNCTION command_line_bound OF limits_location, prices_location AND ceiling - Purpose: Run the gate
+
+  SET limits AND price_table TO the strictly read files, OR FAIL with exit code 2 or 3 - Purpose: Bad input never becomes a pass
+
+  SET total TO run_cost_bound_compute OF limits AND price_table - Purpose: Do the arithmetic
+
+  WRITE the report - Purpose: Show every formula
+
+  RETURN 1 IF total is greater than ceiling, ELSE 0 - Purpose: Gate the build

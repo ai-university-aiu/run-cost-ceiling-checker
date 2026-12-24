@@ -1,0 +1,121 @@
+Repository: run-cost-ceiling-checker - Version 1 - 2026-12-24
+
+DEFINITION
+
+This is the first document of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method for this tool.
+
+THE ESSENCE IN ONE SENTENCE
+
+run_cost_ceiling_checker computes, before anything is run, the largest number of dollars one run of an Artificial Intelligence (AI) agent could cost under its declared limits, and fails a build when that bound is above a declared ceiling.
+
+An agent is a program that asks a language model for one step after another until a job is done.
+
+A token is a small piece of text that model providers count and charge for.
+
+A bound is a number that the true value cannot exceed, provided the stated limits are obeyed.
+
+A ceiling is the largest cost the user is willing to accept.
+
+THE GAP, STATED EXACTLY
+
+No good existing free tool was found that computes, without any run, a worst-case dollar cost of a whole agent run from declared limits (steps, context, output, attempts and agent instances, with growth of the conversation per step) and a user-owned price table, and fails a continuous integration build when that cost is above a ceiling.
+
+Continuous integration is an automatic check that runs on every code change.
+
+WHAT IT IS
+
+• A small offline command line program written in Rust.
+
+• An integer arithmetic calculator that shows every formula with the numbers filled in.
+
+• A gate that ends with exit code 1 when the bound is above the ceiling.
+
+WHAT IT IS NOT
+
+• It does not replay or price recorded traces, because existing free tools already do that.
+
+• It does not enforce a budget inside a running agent.
+
+• It does not fetch, ship or guess prices.
+
+• It does not predict the typical cost of a run.
+
+• It does not check that the agent really obeys the declared limits.
+
+• It is not a language model and it calls none.
+
+WHO IT IS FOR
+
+Finance owners, platform teams and developers who must say before release what one run can cost at most.
+
+PRIOR-ART RECORD
+
+Date of the recheck: 2026-12-24.
+
+Searches run, all as ordinary web searches:
+
+• LLM agent run cost ceiling check in CI offline trace replay price table exit code open source
+
+• static worst-case cost bound LLM agent max steps context window max output tokens before deployment tool
+
+• agent budget guard token spend limit open source CLI cost regression test pull request github
+
+• estimate agentic loop cost growth per step calculator github MIT cost budget assert traces JSONL
+
+• worst-case cost agent max_steps max_tokens budget ceiling CLI fails build before running agent
+
+• promptfoo or agentevals cost assertion multi-step agent trace total cost threshold
+
+• agent cost linter static analysis maximum possible dollar spend from agent configuration
+
+Here LLM means Large Language Model, CI means continuous integration, CLI means command line interface and MIT is a permissive software licence.
+
+Pages opened, with licence and last push date read from the GitHub programming interface:
+
+• github.com/oguzhanbalim/agent-cost-meter: MIT, pushed 2026-10-30, zero stars. Prices recorded logs against a dated price table and fails a CI check with exit code 1 when over budget and 2 on an unpriced model. No worst-case bound on its page.
+
+• github.com/Terru03/agent-cost-replay: MIT, pushed 2026-12-19. Reprices recorded usage offline with a budget exit code. No worst-case bound on its page.
+
+• github.com/iiankitsingh/agent-cost-guard: MIT, pushed 2026-12-23. Estimates cost before a run from text length with a budget cap. No bound from step and context limits on its page.
+
+• github.com/pop3zxcv/costperrun: MIT, pushed 2026-12-23. A browser calculator of the expected cost of one configured run. No bound and no CI gate on its page.
+
+• github.com/Appemout/costLint: MIT, pushed 2026-12-19. Lints Python source for costly patterns. Its page says it gives no dollar estimates.
+
+• github.com/sivien10969/agent-budget-guard: Apache-2.0, pushed 2026-12-19. Enforces limits while an agent runs, not before.
+
+• github.com/agbossjs/agboss, issue 1750: Apache-2.0, pushed 2026-12-24. Plans a static worst case in steps, seconds and output tokens for its own flow files, not in dollars.
+
+Seen in search results only and therefore UNVERIFIED: model-cost-replay, agentharness-inspector, model-spend-regression-guard, promptfoo cost assertions and several browser calculators.
+
+Verdict: PARTIAL.
+
+The per-run check of a recorded trace already exists (agent-cost-meter, very young and with one maintainer, which still counts as prior art), so it was removed from this tool.
+
+The static worst-case dollar bound as a build gate was not found, so only that is built.
+
+The search can miss tools, so this is a finding of the search and not a proof that none exists.
+
+RELATIONSHIP TO accelerator_cost_planner
+
+accelerator_cost_planner prices training on computer chips from measured step times.
+
+This tool prices token use of an agent run from declared limits.
+
+The two share no inputs and no code, and neither covers the other.
+
+CHANGES FROM THE PROPOSAL ENTRY
+
+The proposed check and growth commands, which read recorded traces, are not built because of the recheck.
+
+This narrowing is open for the Owner to confirm or reverse.
+
+GUIDING PRINCIPLES
+
+• principle_never_guess: an unknown model or a missing limit is an error.
+
+• principle_exact_money: money is computed with whole numbers, never with approximate fractions.
+
+• principle_user_owns_prices: every price comes from the user.
+
+• principle_show_the_formula: every number can be rechecked by hand.

@@ -1,0 +1,17 @@
+Repository: run-cost-ceiling-checker - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+This is a plan, because nothing is built yet.
+
+The prices and model names used in the demonstration are made up and are not any provider's prices.
+
+• Show a limits file for an agent allowed fifty steps whose conversation grows by 2000 tokens a step.
+
+• Run the bound command with a ceiling of 5 dollars and show the report and the exit code.
+
+• Lower max_steps and show the gate passing.
+
+• Show that a model with no price ends with exit code 2.
+
+• Say plainly that the bound holds only if the agent really enforces the declared limits.

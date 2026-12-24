@@ -1,0 +1,43 @@
+Repository: run-cost-ceiling-checker - Version 2 - 2026-12-24
+
+REFINEMENT
+
+This version records what building and testing taught.
+
+TEST FIRST
+
+The tests were written before the code.
+
+With empty stand-in functions, all 19 default tests were run and all 19 failed.
+
+The cloud tests (one stand-in test and three emulator tests) were also run against an empty adapter and failed before the adapter was written.
+
+DEFECTS FOUND AND FIXED
+
+• Two flat bound values that had been worked out by hand for the conformance cases were wrong (20.10 instead of 10.10, and 120.60 instead of 60.60). The program was right and the expected values were corrected.
+
+• The recorded output bytes in conformance/cases were produced by the program after its numbers matched the hand values, so they guard against change and are not independent evidence.
+
+• The derive feature of the serde crate was not declared. Tests passed only because a test dependency switched it on, and a plain build failed. The feature is now declared.
+
+• The Azure emulator test first failed because the test carried a wrongly typed public emulator key. The test was corrected.
+
+GATE RESULTS
+
+• All tests pass.
+
+• clippy reports no warnings with and without all features.
+
+• A script counted 674 code lines in src and tests with no missing comment and no comment without a Purpose clause.
+
+OPEN QUESTIONS FOR THE OWNER
+
+• Should trace replay be added after all, although free tools already do it. The default is no.
+
+• Should tiered prices be supported. The default is no, and the user enters the highest price that can apply.
+
+• Should an old price table fail the build. The default is no, and the date is printed.
+
+KNOWN SMALL LIMITS
+
+• When the standard output stream is closed before the program starts, the report is lost without an error, although the exit code still states the verdict.

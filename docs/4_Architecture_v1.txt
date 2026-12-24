@@ -1,0 +1,51 @@
+Repository: run-cost-ceiling-checker - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+The tool is one Rust library plus one command line program.
+
+A module is one named part of the program.
+
+THE MODULES
+
+• strict_json: reads JSON and refuses duplicate keys and oversized input.
+
+• money: converts decimal text to whole picodollars and back, where a picodollar is one millionth of one millionth of a dollar.
+
+• price_table: loads and checks the price table.
+
+• run_limits: loads and checks the limits file.
+
+• cost_bound: the arithmetic, with no file or network access.
+
+• report_writer: builds the JSON and text reports.
+
+• storage_adapter: the seam for reading and writing, with local files as the default.
+
+• cloud_storage: the optional adapter for the three clouds, built only with the feature cloud_storage.
+
+• command_line: parses arguments and returns the exit code.
+
+• error_model: names the failure kinds and their exit codes.
+
+THE FLOW
+
+The command line module reads both files through the storage adapter, hands their bytes to the loaders, passes the results to cost_bound, and writes the report.
+
+WHY THIS SHAPE
+
+The arithmetic holds no vendor code, so every platform gets the same answer.
+
+A price of one dollar per million tokens is exactly one million picodollars per token, so all money is a whole number and no rounding exists.
+
+Every multiplication is checked for overflow, meaning a result too large to hold, and overflow is an error and never a wrapped number.
+
+TECHNOLOGY
+
+The program uses the open source crates clap, serde and serde_json, and, for cloud locations only, object_store and tokio.
+
+A crate is a Rust package.
+
+PLATFORMS
+
+It runs on the user's own machines, Google Cloud, Amazon Web Services and Microsoft Azure, because it only reads and writes files.

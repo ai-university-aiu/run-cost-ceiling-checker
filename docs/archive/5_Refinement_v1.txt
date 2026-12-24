@@ -1,0 +1,33 @@
+Repository: run-cost-ceiling-checker - Version 1 - 2026-12-24
+
+REFINEMENT
+
+No code exists yet, so nothing has been refined.
+
+THE TEST PLAN
+
+Test-driven development means writing a test, seeing it fail, and then writing the code that makes it pass.
+
+• London School tests use a stand-in for storage and check how the command line talks to it.
+
+• Chicago School tests check real results of the arithmetic and loaders.
+
+• Property tests try many random inputs and check that the closed formula equals a step by step sum and that raising a limit never lowers the bound.
+
+• Conformance cases fix example inputs and the exact output bytes.
+
+• Schema tests check real outputs against the published JSON schemas, where a schema is a machine-checkable description of a file.
+
+• Emulator tests run the cloud adapter against local stand-ins for the three clouds.
+
+THE GATE
+
+All tests pass, the Rust lint tool clippy reports no warnings, and every line of code carries its English Readable Code comment.
+
+OPEN QUESTIONS FOR THE OWNER
+
+• Should trace replay be added after all, although free tools already do it. The default is no.
+
+• Should tiered prices, where the price changes above a context size, be supported. The default is no, and the user enters the highest price that can apply.
+
+• Should a price table older than a chosen age fail the build. The default is no, and the date is printed.

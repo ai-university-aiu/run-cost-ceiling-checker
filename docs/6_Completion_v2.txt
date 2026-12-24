@@ -1,0 +1,41 @@
+Repository: run-cost-ceiling-checker - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built.
+
+WHAT WAS MEASURED
+
+All measurements were made on one Linux computer.
+
+• cargo test: 19 tests, all pass.
+
+• EMULATOR_TESTS=1 cargo test --all-features: 23 tests, all pass, of which 3 use local storage emulators.
+
+• cargo clippy --all-targets --all-features, and without all features: no warnings.
+
+• Comment coverage: 674 code lines in src and tests, none missing a comment.
+
+• Conformance cases: 9.
+
+PLATFORMS
+
+• Local files: tested.
+
+• Amazon S3: reading and writing tested against the moto emulator only.
+
+• Azure Blob Storage: reading and writing tested against the Azurite emulator only.
+
+• Google Cloud Storage: reading tested against the fake-gcs-server emulator only. Writing is untested, because the available emulators do not accept or correctly answer the upload.
+
+• No real cloud was contacted, so no cloud is claimed as supported.
+
+• macOS and Windows are untested.
+
+NOT BUILT
+
+• Official libraries for Python, Java, JavaScript, Go and C#.
+
+• Trace replay, which existing free tools already do.
+
+• Tiered prices and price table age checks.

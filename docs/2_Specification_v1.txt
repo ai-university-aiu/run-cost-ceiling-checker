@@ -1,0 +1,113 @@
+Repository: run-cost-ceiling-checker - Version 1 - 2026-12-24
+
+SPECIFICATION
+
+This is the Product Requirements Document of the tool.
+
+COMMANDS
+
+• run_cost_ceiling_checker bound --limits limits.json --prices prices.json --ceiling_dollars 5
+
+• run_cost_ceiling_checker validate --prices prices.json
+
+• validate also accepts --limits limits.json and then checks that every model in the limits has a price.
+
+• Both commands accept --output_format json or text (json is the default) and --out followed by a location.
+
+EXIT CODES
+
+• 0: success, meaning the bound is at or below the ceiling, or the files are valid.
+
+• 1: finding, meaning the bound is above the ceiling.
+
+• 2: configuration or schema error, including a model with no price, a duplicate key, a number out of range, or a bad command line.
+
+• 3: unreadable input or unwritable output, including an input over the size limit.
+
+• 4: internal error.
+
+THE PRICE TABLE
+
+The price table is a JavaScript Object Notation (JSON) object.
+
+• price_table_date: a calendar date written as year, month and day, such as 2026-01-31.
+
+• currency: the text USD, meaning United States dollars.
+
+• source_note: optional text saying where the prices came from.
+
+• models: a list of objects with model, input_dollars_per_million_tokens, output_dollars_per_million_tokens and optionally cache_write_dollars_per_million_tokens.
+
+A price is written as text holding a plain decimal number with at most six digits after the point, such as "2.50", so that no rounding happens.
+
+Cache writing is the storing of text by the provider for reuse, which some providers charge above the input price.
+
+When a cache write price is given, the bound uses the higher of it and the input price.
+
+THE LIMITS FILE
+
+• run_name: a name for the run.
+
+• stages: a list of one or more stages, where a stage is one agent or one kind of worker inside the run.
+
+Each stage has these fields.
+
+• stage_name and model.
+
+• max_steps: the most model calls one instance can make.
+
+• max_context_tokens: the most input tokens one call can carry.
+
+• max_output_tokens: the most output tokens one call can produce.
+
+• max_attempts_per_step: optional, default 1, the most billed tries of one step.
+
+• max_instances: optional, default 1, the most copies of this stage in one run.
+
+• first_step_input_tokens and max_growth_tokens_per_step: optional, given together or not at all.
+
+THE BOUND
+
+Without growth fields, every step is assumed to carry max_context_tokens of input.
+
+With growth fields, step number i carries at most the smaller of max_context_tokens and first_step_input_tokens plus (i minus 1) times max_growth_tokens_per_step.
+
+The stage bound is instances times attempts times the sum over steps of input tokens times input price plus max_output_tokens times output price.
+
+The run bound is the sum of the stage bounds.
+
+The report also prints the flat bound, which ignores the growth fields, so both numbers are side by side.
+
+The ceiling is over only when the bound is strictly greater than it.
+
+LIMITS ON INPUTS
+
+• Each input file is at most 1048576 bytes.
+
+• At most 1000 stages and 10000 models.
+
+• max_steps at most 1000000, tokens at most 1000000000, attempts at most 1000, instances at most 1000000, and a price at most 1000000 dollars per million tokens.
+
+• An unknown field or a duplicate key is refused.
+
+LOCATIONS
+
+Every location may be a local path.
+
+A build with the optional feature cloud_storage also accepts gs://, s3:// and abfss:// locations.
+
+ACCEPTANCE
+
+• The same inputs give the same bytes of output.
+
+• The closed formula equals a step by step sum for every small input.
+
+• Raising any limit or price never lowers the bound.
+
+PRIORITIES
+
+The bound, the exit codes and the price table checks must be in version 0.1.0.
+
+Cloud locations are optional.
+
+Official libraries for other languages are not in version 0.1.0.
