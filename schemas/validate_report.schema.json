@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Validate report",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tool": {
+      "const": "run_cost_ceiling_checker"
+    },
+    "version": {
+      "type": "string"
+    },
+    "command": {
+      "const": "validate"
+    },
+    "price_table_date": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "model_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "limits_checked": {
+      "type": "boolean"
+    },
+    "stage_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "tool",
+    "version",
+    "command",
+    "price_table_date",
+    "currency",
+    "model_count",
+    "limits_checked",
+    "stage_count",
+    "valid"
+  ]
+}

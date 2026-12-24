@@ -1,0 +1,7 @@
+{
+  "limits": "reaches_cap.json",
+  "ceiling_dollars": "1",
+  "expected_exit_code": 0,
+  "expected_bound_dollars": "0.017",
+  "expected_flat_bound_dollars": "0.021"
+}

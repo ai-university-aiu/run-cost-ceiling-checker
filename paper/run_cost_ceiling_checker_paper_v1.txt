@@ -1,0 +1,88 @@
+Run Cost Ceiling Checker: A Worst-Case Dollar Bound for an Agent Run, Computed Before It Runs
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+Version 1 - 2026-12-24
+
+ABSTRACT
+
+An Artificial Intelligence (AI) agent calls a language model step after step, and each call is billed by the token, a small piece of text.
+
+Teams often learn what a run cost only after it finished.
+
+run_cost_ceiling_checker is a small open source program that computes, from declared limits and a price table owned by the user, the largest number of dollars one run can cost, and fails an automatic build check when that bound is above a ceiling.
+
+THE PROBLEM
+
+Each step usually resends the conversation so far, so later steps cost more than earlier ones.
+
+Several agents with separate counters do not add up to one budget for the whole run.
+
+PRIOR WORK
+
+A search made on 2026-12-24 found free tools that price recorded usage and fail a check when over budget, such as agent-cost-meter and agent-cost-replay, and tools that enforce limits while an agent runs, such as agent-budget-guard.
+
+The search did not find a free tool that computes the worst-case dollar bound of a whole run from declared limits and gates a build on it.
+
+This is a finding of one search and not a proof that no such tool exists.
+
+The program therefore does only that part.
+
+METHOD
+
+A run is a list of stages.
+
+Each stage declares a model, a largest number of steps, a largest number of input tokens per step, a largest number of output tokens per step, a largest number of billed attempts per step and a largest number of copies.
+
+It may also declare the input of the first step and the largest growth of input per step.
+
+Without growth, every step is assumed to carry the largest input.
+
+With growth, step number i carries at most the smaller of the context limit and the first input plus (i minus 1) times the growth.
+
+The steps below the limit form an arithmetic series, so the sum needs no loop.
+
+The stage bound is copies times attempts times the input tokens at the input price plus the output tokens at the output price, and the run bound is the sum over stages.
+
+Money is held as whole picodollars, a picodollar being one millionth of one millionth of a dollar, so a price in dollars per million tokens with up to six decimals is a whole number and nothing is rounded.
+
+An unknown model, a duplicate key, an unknown field or an overflow ends the run with an error and never with a pass.
+
+ENGLISH READABLE CODE EXCERPT
+
+The central choice, quoted from the program:
+
+    // Count the steps under the cap - Purpose: Rounded up division
+    let below = if added == 0 { steps } else { (cap - first).div_ceil(added).min(steps) };
+
+WHAT WAS BUILT AND MEASURED
+
+The program is written in Rust under the Apache-2.0 licence.
+
+On one Linux computer, the default build passed 19 tests, and the build with all features passed 23 tests, three of them against local storage emulators.
+
+Property tests compare the closed formula with a step by step sum on random inputs and check that raising a limit or a price does not lower the bound.
+
+There are 9 conformance cases.
+
+A made-up example, with prices that are not any provider's, allows 50 steps starting at 2000 input tokens and growing by 2000 a step, with 1000 output tokens a step, at 1 dollar per million input tokens and 2 dollars per million output tokens.
+
+The bound is 2.65 dollars, against 10.10 dollars if every step carried a context of 200000 tokens.
+
+LIMITS
+
+The bound holds only if the agent really enforces the declared limits, and the program does not check this.
+
+The price table must hold the highest price that can apply, because tiered prices are not modelled.
+
+Only input and output tokens are counted, not tool, storage or other fees.
+
+The program does not predict the usual cost of a run.
+
+Amazon and Azure storage were tested against emulators only, Google storage reading against an emulator only, Google storage writing not at all, and no real cloud was contacted.
+
+AVAILABILITY
+
+The source is at https://github.com/ai-university-aiu/run-cost-ceiling-checker.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

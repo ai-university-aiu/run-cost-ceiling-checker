@@ -1,0 +1,12 @@
+{
+  "run_name": "unknown_model",
+  "stages": [
+    {
+      "stage_name": "worker",
+      "model": "example_missing",
+      "max_steps": 1,
+      "max_context_tokens": 1,
+      "max_output_tokens": 1
+    }
+  ]
+}

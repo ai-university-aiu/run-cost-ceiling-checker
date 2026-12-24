@@ -1,0 +1,7 @@
+{
+  "limits": "retries_and_copies.json",
+  "ceiling_dollars": "5",
+  "expected_exit_code": 1,
+  "expected_bound_dollars": "15.90",
+  "expected_flat_bound_dollars": "60.60"
+}
